@@ -40,4 +40,36 @@ A solução foi estruturada em quatro camadas funcionais:
 ### 1. Lógica de Controle em Ladder (PLC Fiddle — 20 Degraus)
 Para validação limpa e legível diretamente no **PLC Fiddle**, o núcleo essencial do controle foi otimizado para **20 degraus** usando lógica combinacional e intertravamento direto:
 
-* **Degraus 1 a 8:** bloco de pedestres (retenção do pedido, liberação intertravada, 13 s de verde + buzzer, 7
+* **Degraus 1 a 8:** bloco de pedestres (retenção do pedido, liberação intertravada, 13 s de verde + buzzer, 7 s de vermelho piscante com clock e reset automático).
+* **Degraus 9 e 10:** rotina de manutenção (`Manut`) para bloqueio seguro e limpeza de pedidos.
+* **Degraus 11 a 20:** controle sequencial das Vias A e B (20 s de verde, 3 s de amarelo), bloqueio mútuo e saídas explícitas de `Vermelho_A` e `Vermelho_B`.
+
+### 2. Simulador Interativo 3D/2D (HTML5 / CSS3 / JavaScript)
+Ambiente web autocontido que executa em tempo real a malha completa de **95 redes Ladder** e **16 temporizadores TON** (varredura de 20 ms), contando com:
+
+* Cena isométrica 3D com alternância para vista técnica 2D;
+* 20 pedestres diversos distribuídos pelas quatro faixas;
+* Alternância entre Modo Noturno e Modo Diurno (`LDR_Escuro`);
+* Visualização ao vivo das redes Ladder energizadas e tabela de temporizadores;
+* Bateria de 12 testes automatizados executados diretamente no motor Ladder (incluindo validação de intertravamentos, tempos calibrados e redução de 20 s para 15 s no acionamento do botão).
+
+---
+
+## Como Executar
+
+* **Simulador 3D/2D:** basta abrir o arquivo `.html` do simulador diretamente em qualquer navegador moderno (não requer instalação ou servidor).
+* **Programa Ladder:** importe o arquivo `.plcfiddle` na plataforma **PLC Fiddle** e inicie a execução para testar entradas, bobinas e temporizadores em tempo real.
+
+---
+
+## Integrantes da Equipe
+
+| Nome | RA |
+| :--- | :---: |
+| Alissa Novais Wenceslau Ferreira | 823115360 |
+| Carlos Eduardo Basílio Vieira dos Santos | 823148800 |
+| Carol Ornelas de Almeida | 823115679 |
+| Felipe Menegazzi Garofalo | 824152542 |
+| Jessica Thais Quenallata Cuela | 82423659 |
+| Mayara Borges de Carvalho | 823113068 |
+| Támer Issa Ubaid | 823119535 |
